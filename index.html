@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KarayaPak — House Rent &amp; Advance Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">K</span> KarayaPak</div>
+  <p class="tagline">Rs 60,000 rent. Rs 247,000 to move in. — house rent &amp; advance checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — Sana Tariq, 29, Johar Town, Lahore and her sample house at Rs 60,000/month are sample data for this UX concept demo. January moves and new-year rent hikes: advance, security, dealer fee and stamp paper all land before the keys. Facts below are dated guides checked 30 Dec 2026, not legal advice — Punjab Rented Premises Act 2009 requires a written agreement presented to the Rent Registrar, and Punjab has no fixed % cap on increase, so the agreement controls. Unofficial concept, not affiliated with any rent authority.</p>
+</header>
+
+<nav class="tabs" aria-label="KarayaPak sections">
+  <button id="tab-checker" class="tab-btn active" data-tab="checker">Checker</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Planner</button>
+  <button id="tab-guide" class="tab-btn" data-tab="guide">Guide</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <section class="card" id="section-checker">
+    <p class="eyebrow">CHECKER — WHAT YOU PAY BEFORE THE KEYS</p>
+    <h2>Rs 60,000 rent. Rs 247,000 to move in.</h2>
+    <p class="hint">Sample: Sana Tariq (29, Johar Town, Lahore) rents at Rs 60,000/month. Advance 1 month (Rs 60,000) + security 2 months (Rs 120,000) + dealer 1 month (Rs 60,000) + stamp Rs 7,000 = Rs 247,000 before keys — 4.12 months of rent. Security Rs 120,000 is refundable at exit; advance + dealer + stamp (Rs 127,000) is consumed. Enter your rent and months.</p>
+    <div class="verify-row">
+      <label>Monthly rent (Rs, sample)
+        <input id="check-rent" type="number" min="0" step="1000" value="60000">
+      </label>
+      <label>Advance (months)
+        <input id="check-advance" type="number" min="0" step="0.5" value="1">
+      </label>
+      <label>Security (months)
+        <input id="check-security" type="number" min="0" step="0.5" value="2">
+      </label>
+      <label>Dealer fee (months)
+        <input id="check-dealer" type="number" min="0" step="0.5" value="1">
+      </label>
+      <label>Stamp paper (Rs)
+        <input id="check-stamp" type="number" min="0" step="500" value="7000">
+      </label>
+      <button id="check-btn">Check move-in cost</button>
+    </div>
+    <div id="check-result"></div>
+    <p id="check-summary" class="hint"></p>
+    <div class="alert warn"><strong>SECURITY COMES BACK. ADVANCE DOES NOT.</strong><p>Security (sample Rs 120,000) is refundable at exit, less unpaid bills and real damage. Advance (Rs 60,000) is consumed by rent, and the dealer fee and stamp paper never come back. If a dealer calls everything "advance", ask which part is refundable — in writing.</p></div>
+  </section>
+
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">PLANNER — 5-YEAR INCREASE + NEGOTIATE</p>
+    <h2>10% a year. Rs 87,846 by year 5.</h2>
+    <p class="hint">Punjab has no fixed % cap on increase (a Sindh 10% cap is reported) — the agreement controls, and about 10% yearly is common. Sample Rs 60,000 at 10%/yr: Rs 66,000 in year 2, Rs 72,600 in year 3, Rs 79,860 in year 4, Rs 87,846 in year 5 — Rs 4,395,672 of rent over 5 years. At 5%/yr year 5 is Rs 72,930/month. Change the rent or the increase.</p>
+    <div class="verify-row">
+      <label>Monthly rent (Rs, sample)
+        <input id="plan-rent" type="number" min="0" step="1000" value="60000">
+      </label>
+      <label>Yearly increase (%)
+        <input id="plan-pct" type="number" min="0" step="1" value="10">
+      </label>
+      <button id="plan-btn">Plan 5 years</button>
+    </div>
+    <div id="plan-result"></div>
+    <h3>Before-you-sign checklist — 7 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <div class="alert ok"><strong>SANA TARIQ, 29, JOHAR TOWN, LAHORE (SAMPLE)</strong><p>Rent Rs 60,000/month. Dealer route Rs 247,000 before keys; direct owner Rs 187,000; negotiated (1 month security, half dealer) Rs 157,000. The increase % she signs today decides whether year 5 costs Rs 72,930 or Rs 87,846 a month.</p></div>
+  </section>
+
+  <section class="card" id="section-guide" style="display:none">
+    <p class="eyebrow">GUIDE — DATED FACTS, DEC 2026</p>
+    <h2>Written agreement. Rent Registrar.</h2>
+    <p class="hint">Punjab Rented Premises Act 2009: written agreement compulsory, landlord presents it to the Rent Registrar, agreement states rent, increase and due date. Stamp paper in Punjab since Oct 2026 runs Rs 3,000–25,000 by annual rent. Every card below carries its date — dated guides, not legal advice.</p>
+    <h3>Dated fact cards</h3>
+    <div id="guide-list"></div>
+    <h3>Worked examples at the canonical figures</h3>
+    <div id="examples-list"></div>
+    <div class="alert warn"><strong>GET IT IN WRITING BEFORE YOU PAY</strong><p>Rent, increase %, due date, advance vs security, dealer fee and stamp band — written agreement presented to the Rent Registrar, receipts for every rupee, and police tenant registration within 15 days (free in Lahore).</p></div>
+  </section>
+
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · RENT QUIZ</p>
+    <h2>Spot the trap. Before you pay.</h2>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 means no verbal deal, blank increase clause or mixed-up security can fool you.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>The grounded facts, in one place</h3>
+    <div id="facts-strip"></div>
+    <div class="alert ok"><strong>RS 60,000 RENT. RS 247,000 TO MOVE IN.</strong><p>Separate refundable security from consumed advance, write the increase % down, and register the agreement. (Sana Tariq and her Rs 60,000 house are sample; dated guides, not legal advice.)</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>KarayaPak is an unofficial UX concept by Muhammad Abbas Khan — not affiliated with any rent authority. Sana Tariq and her sample house are sample data; facts are dated guides checked 30 Dec 2026, not legal advice. Confirm your agreement, stamp band and registration with the Rent Registrar in writing.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
